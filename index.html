@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TANNAT — Alta Gastronomia &amp; Cave de Vinhos | Jardins, São Paulo</title>
+<meta name="description" content="TANNAT: restaurante de alta gastronomia e cave com mais de 800 rótulos nos Jardins, São Paulo. Menu degustação harmonizado, chef premiado. Reserve sua mesa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Karla:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Restaurant",
+  "name": "TANNAT — Alta Gastronomia & Cave de Vinhos",
+  "servesCuisine": ["Contemporânea", "Franco-brasileira"],
+  "priceRange": "$$$$",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Alameda Franca, 1200",
+    "addressLocality": "São Paulo",
+    "addressRegion": "SP",
+    "postalCode": "01422-001",
+    "addressCountry": "BR"
+  },
+  "telephone": "+55-11-3061-0000",
+  "openingHours": ["Tu-Sa 19:00-00:00", "Su 12:00-16:00"],
+  "acceptsReservations": "True"
+}
+</script>
+<style>
+/* ============ TOKENS ============ */
+:root{
+  --wine-950:#12060a;
+  --wine-900:#1d0a10;
+  --wine-800:#2c0e18;
+  --wine-700:#451523;
+  --wine-500:#722f42;
+  --bordeaux:#5e1226;
+  --gold:#c9a253;
+  --gold-bright:#e8c979;
+  --champagne:#f3e5c3;
+  --cream:#f6efe3;
+  --cream-dim:#cdbfa8;
+  --ink:#0c0407;
+  --ease-lux:cubic-bezier(.22,1,.36,1);
+  --ease-wipe:cubic-bezier(.77,0,.18,1);
+  --font-display:'Playfair Display',serif;
+  --font-serif:'Cormorant Garamond',serif;
+  --font-body:'Karla',sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--wine-950);
+  color:var(--cream);
+  font-family:var(--font-body);
+  font-weight:300;
+  line-height:1.65;
+  overflow-x:hidden;
+  cursor:none;
+}
+@media (hover:none), (pointer:coarse){ body{cursor:auto} .cursor,.cursor-ring{display:none!important} }
+::selection{background:var(--bordeaux);color:var(--champagne)}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none;cursor:none}
+button{cursor:none;font-family:inherit}
+@media (hover:none){a,button{cursor:pointer}}
+
+/* ============ GRAIN OVERLAY ============ */
+.grain{
+  position:fixed;inset:-100%;z-index:1000;pointer-events:none;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:grain 8s steps(10) infinite;
+}
+@keyframes grain{
+  0%,100%{transform:translate(0,0)}10%{transform:translate(-5%,-8%)}
+  30%{transform:translate(3%,-12%)}50%{transform:translate(9%,4%)}
+  70%{transform:translate(-7%,8%)}90%{transform:translate(5%,10%)}
+}
+
+/* ============ CUSTOM CURSOR ============ */
+.cursor{
+  position:fixed;top:0;left:0;width:8px;height:8px;border-radius:50%;
+  background:var(--gold-bright);z-index:2000;pointer-events:none;
+  transform:translate(-50%,-50%);transition:width .25s,height .25s,background .25s;
+  mix-blend-mode:difference;
+}
+.cursor-ring{
+  position:fixed;top:0;left:0;width:38px;height:38px;border-radius:50%;
+  border:1px solid rgba(201,162,83,.55);z-index:1999;pointer-events:none;
+  transform:translate(-50%,-50%);transition:width .35s var(--ease-lux),height .35s var(--ease-lux),border-color .35s,opacity .35s;
+}
+.cursor.hovering{width:14px;height:14px}
+.cursor-ring.hovering{width:64px;height:64px;border-color:rgba(232,201,121,.9)}
+
+/* ============ PRELOADER ============ */
+.preloader{
+  position:fixed;inset:0;z-index:3000;background:var(--ink);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2rem;
+  transition:opacity .9s var(--ease-lux),visibility .9s;
+}
+.preloader.done{opacity:0;visibility:hidden}
+.glass-svg{width:70px;height:110px;overflow:visible}
+.glass-outline{fill:none;stroke:var(--gold);stroke-width:1.4}
+.wine-fill{fill:var(--bordeaux);transform-origin:center 40px}
+.wine-clip-rect{animation:fillUp 2.4s var(--ease-lux) forwards}
+@keyframes fillUp{from{transform:translateY(46px)}to{transform:translateY(8px)}}
+.preloader-word{
+  font-family:var(--font-display);letter-spacing:.55em;text-indent:.55em;
+  font-size:.85rem;color:var(--gold);text-transform:uppercase;
+  animation:pulseWord 2s ease-in-out infinite;
+}
+@keyframes pulseWord{0%,100%{opacity:.45}50%{opacity:1}}
+
+/* ============ NAV ============ */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:900;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.6rem 4vw;transition:all .5s var(--ease-lux);
+}
+.nav.scrolled{
+  padding:.9rem 4vw;background:rgba(18,6,10,.72);
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  border-bottom:1px solid rgba(201,162,83,.16);
+}
+.nav-logo{font-family:var(--font-display);font-size:1.5rem;letter-spacing:.35em;text-indent:.35em;color:var(--champagne)}
+.nav-logo span{color:var(--gold)}
+.nav-links{display:flex;gap:2.6rem;list-style:none}
+.nav-links a{
+  font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;color:var(--cream-dim);
+  position:relative;padding:.3rem 0;transition:color .3s;
+}
+.nav-links a::after{
+  content:"";position:absolute;left:0;bottom:0;height:1px;width:0;
+  background:var(--gold);transition:width .4s var(--ease-lux);
+}
+.nav-links a:hover{color:var(--champagne)}
+.nav-links a:hover::after{width:100%}
+.nav-cta{
+  font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;
+  border:1px solid var(--gold);color:var(--gold-bright);background:transparent;
+  padding:.75rem 1.8rem;transition:all .4s var(--ease-lux);
+}
+.nav-cta:hover{background:var(--gold);color:var(--ink)}
+@media(max-width:900px){.nav-links{display:none}}
+
+/* ============ HERO — CINEMATIC SLIDESHOW ============ */
+.hero{position:relative;height:100vh;height:100dvh;overflow:hidden;background:var(--ink)}
+.hero-slides{position:absolute;inset:0}
+.slide{
+  position:absolute;inset:0;opacity:0;
+  background-size:cover;background-position:center;
+  clip-path:inset(0 100% 0 0);
+  transition:none;
+}
+.slide.active{
+  opacity:1;
+  clip-path:inset(0 0 0 0);
+  transition:clip-path 1.6s var(--ease-wipe);
+  animation:kenburns 9s var(--ease-lux) forwards;
+}
+.slide.leaving{opacity:1;clip-path:inset(0 0 0 0);z-index:-1}
+@keyframes kenburns{from{transform:scale(1.12) translate(1.5%,1%)}to{transform:scale(1) translate(0,0)}}
+.slide::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(12,4,7,.55) 0%,rgba(18,6,10,.28) 45%,rgba(18,6,10,.92) 100%),
+             radial-gradient(ellipse at 30% 60%,rgba(94,18,38,.38),transparent 65%);
+}
+/* animated liquid gradient layer */
+.hero-liquid{
+  position:absolute;inset:-20%;z-index:2;pointer-events:none;opacity:.5;mix-blend-mode:soft-light;
+  background:
+    radial-gradient(40% 55% at 25% 65%, rgba(148,38,68,.9), transparent 70%),
+    radial-gradient(35% 45% at 75% 30%, rgba(201,162,83,.55), transparent 70%),
+    radial-gradient(50% 60% at 60% 80%, rgba(94,18,38,.85), transparent 70%);
+  filter:blur(60px);
+  animation:liquid 16s ease-in-out infinite alternate;
+}
+@keyframes liquid{
+  0%{transform:rotate(0deg) scale(1)}
+  50%{transform:rotate(4deg) scale(1.08) translate(2%, -2%)}
+  100%{transform:rotate(-3deg) scale(1.04) translate(-2%, 2%)}
+}
+#particles{position:absolute;inset:0;z-index:3;pointer-events:none}
+.hero-content{
+  position:relative;z-index:5;height:100%;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:0 6vw;
+}
+.hero-eyebrow{
+  font-size:.72rem;letter-spacing:.6em;text-indent:.6em;text-transform:uppercase;
+  color:var(--gold-bright);margin-bottom:2rem;
+  opacity:0;animation:riseIn 1.2s var(--ease-lux) .3s forwards;
+}
+.hero-title{
+  font-family:var(--font-display);font-weight:500;
+  font-size:clamp(3.2rem,10vw,8.5rem);line-height:1.02;color:var(--champagne);
+  letter-spacing:.02em;
+}
+.hero-title .line{display:block;overflow:hidden}
+.hero-title .line span{display:block;transform:translateY(110%);animation:riseUp 1.3s var(--ease-lux) forwards}
+.hero-title .line:nth-child(1) span{animation-delay:.5s}
+.hero-title .line:nth-child(2) span{animation-delay:.68s}
+.hero-title em{font-style:italic;font-weight:400;color:var(--gold-bright)}
+@keyframes riseUp{to{transform:translateY(0)}}
+@keyframes riseIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.hero-sub{
+  font-family:var(--font-serif);font-size:clamp(1.05rem,1.7vw,1.4rem);font-style:italic;
+  color:var(--cream-dim);max-width:34rem;margin-top:2rem;
+  opacity:0;animation:riseIn 1.2s var(--ease-lux) 1.15s forwards;
+}
+.hero-actions{display:flex;gap:1.4rem;margin-top:3rem;flex-wrap:wrap;justify-content:center;
+  opacity:0;animation:riseIn 1.2s var(--ease-lux) 1.4s forwards}
+.btn-gold{
+  background:linear-gradient(120deg,var(--gold) 0%,var(--gold-bright) 50%,var(--gold) 100%);
+  background-size:200% 100%;color:var(--ink);border:none;
+  font-size:.74rem;letter-spacing:.3em;text-transform:uppercase;font-weight:600;
+  padding:1.1rem 2.8rem;transition:background-position .6s var(--ease-lux),transform .3s;
+  display:inline-block;
+}
+.btn-gold:hover{background-position:100% 0;transform:translateY(-2px)}
+.btn-ghost{
+  background:transparent;color:var(--champagne);border:1px solid rgba(243,229,195,.35);
+  font-size:.74rem;letter-spacing:.3em;text-transform:uppercase;
+  padding:1.1rem 2.8rem;transition:all .4s var(--ease-lux);display:inline-block;
+}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold-bright)}
+.hero-scroll{
+  position:absolute;bottom:2.2rem;left:50%;transform:translateX(-50%);z-index:5;
+  display:flex;flex-direction:column;align-items:center;gap:.7rem;
+  font-size:.62rem;letter-spacing:.4em;text-transform:uppercase;color:var(--cream-dim);
+  opacity:0;animation:riseIn 1s ease 2s forwards;
+}
+.hero-scroll::after{content:"";width:1px;height:52px;background:linear-gradient(var(--gold),transparent);
+  animation:scrollHint 2s ease-in-out infinite}
+@keyframes scrollHint{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.slide-dots{position:absolute;right:3vw;top:50%;transform:translateY(-50%);z-index:6;display:flex;flex-direction:column;gap:1rem}
+.slide-dots button{width:8px;height:8px;border-radius:50%;border:1px solid var(--gold);background:transparent;padding:0;transition:all .4s}
+.slide-dots button.on{background:var(--gold);box-shadow:0 0 12px rgba(201,162,83,.8)}
+
+/* ============ SECTION BASE + WIPE REVEALS ============ */
+section{position:relative}
+.wrap{max-width:1200px;margin:0 auto;padding:0 6vw}
+.section-label{
+  display:flex;align-items:center;gap:1.2rem;
+  font-size:.68rem;letter-spacing:.5em;text-transform:uppercase;color:var(--gold);
+  margin-bottom:2.4rem;
+}
+.section-label::before{content:"";width:56px;height:1px;background:var(--gold)}
+.h2{
+  font-family:var(--font-display);font-weight:500;
+  font-size:clamp(2.2rem,5vw,4.2rem);line-height:1.08;color:var(--champagne);
+}
+.h2 em{font-style:italic;color:var(--gold-bright);font-weight:400}
+.reveal{opacity:0;transform:translateY(46px);transition:opacity 1s var(--ease-lux),transform 1s var(--ease-lux)}
+.reveal.in{opacity:1;transform:translateY(0)}
+.reveal-img{position:relative;overflow:hidden}
+.reveal-img::after{
+  content:"";position:absolute;inset:0;background:var(--wine-900);
+  transform:scaleX(1);transform-origin:right;transition:transform 1.2s var(--ease-wipe);
+}
+.reveal-img.in::after{transform:scaleX(0)}
+.reveal-img img{transform:scale(1.15);transition:transform 1.6s var(--ease-lux)}
+.reveal-img.in img{transform:scale(1)}
+
+/* ============ MAISON ============ */
+.maison{padding:9rem 0;background:linear-gradient(180deg,var(--wine-950) 0%,var(--wine-900) 100%)}
+.maison-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:5rem;align-items:center}
+.maison-copy p{color:var(--cream-dim);font-size:1.05rem;max-width:32rem;margin-top:1.6rem}
+.maison-copy .drop{font-family:var(--font-serif);font-size:1.5rem;font-style:italic;color:var(--cream);margin-top:2.2rem}
+.maison-figure{position:relative}
+.maison-figure .frame{border:1px solid rgba(201,162,83,.35);position:absolute;inset:-1.4rem 1.4rem 1.4rem -1.4rem;pointer-events:none;z-index:2}
+.maison-figure img{aspect-ratio:4/5;object-fit:cover;width:100%;filter:saturate(.92)}
+.maison-stats{display:flex;gap:3.5rem;margin-top:3rem;flex-wrap:wrap}
+.stat b{display:block;font-family:var(--font-display);font-size:2.6rem;font-weight:500;color:var(--gold-bright)}
+.stat span{font-size:.7rem;letter-spacing:.25em;text-transform:uppercase;color:var(--cream-dim)}
+@media(max-width:900px){.maison-grid{grid-template-columns:1fr;gap:3.5rem}}
+
+/* ============ VIDEO INTERLUDE ============ */
+.interlude{
+  position:relative;height:78vh;min-height:520px;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+}
+.interlude video,.interlude .video-fallback{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+}
+.video-fallback{
+  background:
+    radial-gradient(60% 80% at 30% 70%, rgba(148,38,68,.7), transparent 70%),
+    radial-gradient(50% 65% at 70% 25%, rgba(201,162,83,.3), transparent 65%),
+    linear-gradient(160deg,var(--wine-800),var(--ink));
+  animation:liquid 14s ease-in-out infinite alternate;
+}
+.interlude::after{content:"";position:absolute;inset:0;background:rgba(12,4,7,.55)}
+.interlude-quote{
+  position:relative;z-index:2;text-align:center;padding:0 8vw;max-width:60rem;
+}
+.interlude-quote blockquote{
+  font-family:var(--font-serif);font-style:italic;font-weight:300;
+  font-size:clamp(1.7rem,4vw,3.2rem);line-height:1.35;color:var(--champagne);
+}
+.interlude-quote cite{
+  display:block;margin-top:2rem;font-style:normal;font-family:var(--font-body);
+  font-size:.72rem;letter-spacing:.4em;text-transform:uppercase;color:var(--gold-bright);
+}
+
+/* ============ MENU DEGUSTAÇÃO ============ */
+.menu{padding:9rem 0;background:var(--wine-900)}
+.menu-head{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;flex-wrap:wrap;margin-bottom:4.5rem}
+.menu-list{border-top:1px solid rgba(201,162,83,.18)}
+.course{
+  display:grid;grid-template-columns:auto 1fr auto;gap:2.5rem;align-items:baseline;
+  padding:2.2rem 1rem;border-bottom:1px solid rgba(201,162,83,.18);
+  position:relative;transition:background .5s var(--ease-lux),padding-left .5s var(--ease-lux);
+}
+.course:hover{background:rgba(94,18,38,.22);padding-left:2rem}
+.course-num{font-family:var(--font-serif);font-style:italic;font-size:1.1rem;color:var(--gold)}
+.course-name{font-family:var(--font-display);font-size:clamp(1.25rem,2.4vw,1.9rem);font-weight:500;color:var(--cream);transition:color .4s}
+.course:hover .course-name{color:var(--gold-bright)}
+.course-desc{font-size:.92rem;color:var(--cream-dim);margin-top:.4rem;max-width:38rem}
+.course-pair{font-family:var(--font-serif);font-style:italic;font-size:.98rem;color:var(--gold);white-space:nowrap}
+.menu-note{margin-top:3rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1.5rem}
+.menu-price{font-family:var(--font-serif);font-style:italic;font-size:1.25rem;color:var(--cream-dim)}
+.menu-price b{color:var(--champagne);font-weight:500}
+@media(max-width:700px){.course{grid-template-columns:auto 1fr}.course-pair{grid-column:2;white-space:normal}}
+
+/* ============ CAVE — HORIZONTAL WINES ============ */
+.cave{padding:9rem 0;background:var(--ink);position:relative;overflow:hidden}
+.cave-liquid{position:absolute;inset:-30%;opacity:.35;pointer-events:none;filter:blur(80px);
+  background:radial-gradient(35% 45% at 20% 30%, rgba(148,38,68,.8), transparent 70%),
+             radial-gradient(40% 50% at 85% 70%, rgba(201,162,83,.35), transparent 70%);
+  animation:liquid 20s ease-in-out infinite alternate;
+}
+.cave .wrap{position:relative;z-index:2}
+.wine-rail{
+  display:grid;grid-auto-flow:column;grid-auto-columns:min(320px,78vw);gap:1.6rem;
+  overflow-x:auto;padding:3.5rem .5rem 2rem;scroll-snap-type:x mandatory;
+  scrollbar-width:none;
+}
+.wine-rail::-webkit-scrollbar{display:none}
+.wine-card{
+  scroll-snap-align:start;position:relative;
+  background:linear-gradient(165deg,rgba(94,18,38,.32),rgba(18,6,10,.75));
+  border:1px solid rgba(201,162,83,.22);backdrop-filter:blur(10px);
+  padding:2.6rem 2.2rem;min-height:340px;display:flex;flex-direction:column;
+  transition:transform .5s var(--ease-lux),border-color .5s,box-shadow .5s;
+}
+.wine-card:hover{transform:translateY(-10px);border-color:rgba(232,201,121,.6);box-shadow:0 30px 60px -20px rgba(94,18,38,.6)}
+.wine-region{font-size:.66rem;letter-spacing:.35em;text-transform:uppercase;color:var(--gold)}
+.wine-name{font-family:var(--font-display);font-size:1.55rem;font-weight:500;color:var(--champagne);margin-top:1rem;line-height:1.25}
+.wine-year{font-family:var(--font-serif);font-style:italic;color:var(--cream-dim);margin-top:.3rem}
+.wine-notes{font-size:.9rem;color:var(--cream-dim);margin-top:1.4rem;flex:1}
+.wine-price{font-family:var(--font-serif);font-style:italic;font-size:1.2rem;color:var(--gold-bright);margin-top:1.6rem}
+.rail-hint{font-size:.66rem;letter-spacing:.3em;text-transform:uppercase;color:var(--cream-dim);display:flex;align-items:center;gap:.8rem}
+.rail-hint svg{animation:nudge 2s ease-in-out infinite}
+@keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(8px)}}
+
+/* ============ RESERVA ============ */
+.reserva{padding:9rem 0 10rem;background:linear-gradient(180deg,var(--ink) 0%,var(--wine-900) 60%,var(--wine-800) 100%);position:relative;overflow:hidden}
+.reserva-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start}
+.reserva-info p{color:var(--cream-dim);margin-top:1.6rem;max-width:26rem}
+.info-lines{margin-top:3rem;display:grid;gap:1.4rem}
+.info-line{display:flex;gap:1.2rem;align-items:flex-start}
+.info-line svg{flex:none;margin-top:.2rem}
+.info-line b{display:block;font-weight:500;font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-bright);margin-bottom:.2rem}
+.info-line span{font-size:.95rem;color:var(--cream-dim)}
+.form{display:grid;gap:1.6rem;background:rgba(18,6,10,.5);border:1px solid rgba(201,162,83,.2);padding:3rem;backdrop-filter:blur(14px)}
+.field{display:grid;gap:.5rem}
+.field label{font-size:.68rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+.field input,.field select{
+  background:transparent;border:none;border-bottom:1px solid rgba(243,229,195,.28);
+  color:var(--cream);font-family:var(--font-body);font-size:1rem;padding:.7rem 0;
+  transition:border-color .3s;outline:none;border-radius:0;cursor:none;
+}
+.field select option{background:var(--wine-900);color:var(--cream)}
+.field input:focus,.field select:focus{border-color:var(--gold-bright)}
+.field input:focus-visible,.field select:focus-visible,.btn-gold:focus-visible,.btn-ghost:focus-visible,a:focus-visible{outline:2px solid var(--gold-bright);outline-offset:3px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem}
+.form .btn-gold{margin-top:1rem;width:100%}
+.form-ok{display:none;text-align:center;font-family:var(--font-serif);font-style:italic;font-size:1.3rem;color:var(--gold-bright);padding:2rem 0}
+@media(max-width:900px){.reserva-grid{grid-template-columns:1fr;gap:3.5rem}.form{padding:2rem}.form-row{grid-template-columns:1fr}}
+
+/* ============ FOOTER ============ */
+footer{background:var(--ink);border-top:1px solid rgba(201,162,83,.15);padding:4rem 0 7rem}
+.foot-grid{display:flex;justify-content:space-between;gap:3rem;flex-wrap:wrap;align-items:center}
+.foot-logo{font-family:var(--font-display);font-size:1.8rem;letter-spacing:.35em;color:var(--champagne)}
+.foot-logo span{color:var(--gold)}
+.foot-meta{font-size:.78rem;color:var(--cream-dim);line-height:2}
+.foot-meta a:hover{color:var(--gold-bright)}
+
+/* ============ FIXED CTA ============ */
+.cta-fixed{
+  position:fixed;bottom:1.6rem;left:50%;transform:translate(-50%,140%);z-index:950;
+  display:flex;align-items:center;gap:.9rem;
+  background:rgba(18,6,10,.82);backdrop-filter:blur(16px);
+  border:1px solid rgba(201,162,83,.45);
+  padding:.85rem 1.9rem;border-radius:999px;
+  font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold-bright);
+  transition:transform .6s var(--ease-lux),border-color .3s;
+  box-shadow:0 20px 50px -12px rgba(0,0,0,.7);
+}
+.cta-fixed.show{transform:translate(-50%,0)}
+.cta-fixed:hover{border-color:var(--gold-bright)}
+.cta-fixed .pulse{width:8px;height:8px;border-radius:50%;background:var(--gold-bright);animation:pulseDot 1.8s ease-in-out infinite}
+@keyframes pulseDot{0%,100%{box-shadow:0 0 0 0 rgba(232,201,121,.5)}50%{box-shadow:0 0 0 8px rgba(232,201,121,0)}}
+
+/* ============ REDUCED MOTION ============ */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+  .slide.active{animation:none;clip-path:inset(0)}
+  .hero-title .line span{transform:none}
+  .reveal{opacity:1;transform:none}
+  .reveal-img::after{transform:scaleX(0)}
+  .reveal-img img{transform:none}
+  #particles,.grain{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="grain" aria-hidden="true"></div>
+<div class="cursor" aria-hidden="true"></div>
+<div class="cursor-ring" aria-hidden="true"></div>
+
+<!-- PRELOADER -->
+<div class="preloader" id="preloader" aria-hidden="true">
+  <svg class="glass-svg" viewBox="0 0 70 110">
+    <defs>
+      <clipPath id="glassClip"><path d="M12 6 C12 34 20 48 35 50 C50 48 58 34 58 6 Z"/></clipPath>
+    </defs>
+    <g clip-path="url(#glassClip)">
+      <rect class="wine-fill wine-clip-rect" x="8" y="6" width="54" height="48"/>
+    </g>
+    <path class="glass-outline" d="M12 6 C12 34 20 48 35 50 C50 48 58 34 58 6 Z M35 50 L35 92 M20 98 C26 93 44 93 50 98 L20 98 Z"/>
+  </svg>
+  <div class="preloader-word">Tannat</div>
+</div>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <a href="#" class="nav-logo">TAN<span>NAT</span></a>
+  <ul class="nav-links">
+    <li><a href="#maison">A Maison</a></li>
+    <li><a href="#menu">Degustação</a></li>
+    <li><a href="#cave">A Cave</a></li>
+    <li><a href="#reserva">Contato</a></li>
+  </ul>
+  <a href="#reserva" class="nav-cta">Reservar</a>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="topo">
+  <div class="hero-slides" id="slides">
+    <div class="slide active" style="background-image:url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1800&q=80')"></div>
+    <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=1800&q=80')"></div>
+    <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1800&q=80')"></div>
+  </div>
+  <div class="hero-liquid" aria-hidden="true"></div>
+  <canvas id="particles" aria-hidden="true"></canvas>
+
+  <div class="hero-content">
+    <p class="hero-eyebrow">Jardins · São Paulo · Est. 2016</p>
+    <h1 class="hero-title">
+      <span class="line"><span>O tempo,</span></span>
+      <span class="line"><span>servido em <em>taças</em>.</span></span>
+    </h1>
+    <p class="hero-sub">Alta gastronomia franco-brasileira e uma cave com mais de 800 rótulos, sob a curadoria do sommelier Rafael Duarte.</p>
+    <div class="hero-actions">
+      <a href="#reserva" class="btn-gold">Reservar uma mesa</a>
+      <a href="#menu" class="btn-ghost">Menu degustação</a>
+    </div>
+  </div>
+
+  <div class="slide-dots" id="dots" role="tablist" aria-label="Slides do hero"></div>
+  <div class="hero-scroll">Deslize</div>
+</header>
+
+<!-- MAISON -->
+<section class="maison" id="maison">
+  <div class="wrap maison-grid">
+    <div class="maison-copy reveal">
+      <p class="section-label">A Maison</p>
+      <h2 class="h2">Nascemos de uma <em>adega</em>, não de uma cozinha.</h2>
+      <p>Antes do fogo, veio o vinho. A TANNAT começou como uma cave particular nos Jardins — e a cozinha nasceu para servi-la. Cada prato do nosso menu é criado a partir do rótulo, e não o contrário.</p>
+      <p class="drop">"Aqui, o vinho não acompanha o jantar. O jantar acompanha o vinho."</p>
+      <div class="maison-stats">
+        <div class="stat"><b>800+</b><span>Rótulos na cave</span></div>
+        <div class="stat"><b>9</b><span>Tempos no menu</span></div>
+        <div class="stat"><b>1★</b><span>Estrela Michelin</span></div>
+      </div>
+    </div>
+    <div class="maison-figure reveal-img reveal">
+      <div class="frame" aria-hidden="true"></div>
+      <img src="https://images.unsplash.com/photo-1470158499416-75be9aa0c4db?auto=format&fit=crop&w=1200&q=80" alt="Salão do restaurante TANNAT à meia-luz, com taças de cristal sobre as mesas" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<!-- VIDEO INTERLUDE -->
+<section class="interlude" aria-label="Citação do chef">
+  <div class="video-fallback" aria-hidden="true"></div>
+  <video autoplay muted loop playsinline preload="metadata" aria-hidden="true"
+    poster="https://images.unsplash.com/photo-1506377247377-2a5b3b417ebb?auto=format&fit=crop&w=1600&q=70">
+    <source src="https://videos.pexels.com/video-files/2833386/2833386-hd_1920_1080_24fps.mp4" type="video/mp4">
+  </video>
+  <div class="interlude-quote reveal">
+    <blockquote>"Um grande vinho é uma paisagem engarrafada. Nossa cozinha apenas desenha o horizonte."</blockquote>
+    <cite>— Chef Helena Marés</cite>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="menu" id="menu">
+  <div class="wrap">
+    <div class="menu-head reveal">
+      <div>
+        <p class="section-label">Menu Degustação</p>
+        <h2 class="h2">Nove tempos, <em>uma safra</em>.</h2>
+      </div>
+      <p class="menu-price">Harmonização completa · <b>R$ 890 por pessoa</b></p>
+    </div>
+    <div class="menu-list">
+      <article class="course reveal">
+        <span class="course-num">I</span>
+        <div><h3 class="course-name">Ostra, spritz de jabuticaba</h3><p class="course-desc">Ostras de Santa Catarina, granité de jabuticaba e flor de sal defumada.</p></div>
+        <span class="course-pair">Champagne Blanc de Blancs</span>
+      </article>
+      <article class="course reveal">
+        <span class="course-num">II</span>
+        <div><h3 class="course-name">Tartar de wagyu, tutano e brioche</h3><p class="course-desc">Corte na ponta da faca, gema curada 40 dias e brioche de manteiga noisette.</p></div>
+        <span class="course-pair">Pinot Noir · Borgonha</span>
+      </article>
+      <article class="course reveal">
+        <span class="course-num">III</span>
+        <div><h3 class="course-name">Pirarucu, beurre blanc de tucupi</h3><p class="course-desc">Pesca manejada da Amazônia, tucupi preto e crocante de mandioca.</p></div>
+        <span class="course-pair">Chablis Premier Cru</span>
+      </article>
+      <article class="course reveal">
+        <span class="course-num">IV</span>
+        <div><h3 class="course-name">Pato em duas cocções, cereja e cacau</h3><p class="course-desc">Peito maturado, coxa confitada 12 horas, demi-glace de cereja e nibs.</p></div>
+        <span class="course-pair">Tannat · Uruguai</span>
+      </article>
+      <article class="course reveal">
+        <span class="course-num">V</span>
+        <div><h3 class="course-name">Queijos afinados na casa</h3><p class="course-desc">Seleção da nossa cave de afinagem, mel de cipó e pão de fermentação longa.</p></div>
+        <span class="course-pair">Porto Tawny 20 anos</span>
+      </article>
+      <article class="course reveal">
+        <span class="course-num">VI</span>
+        <div><h3 class="course-name">Chocolate, azeite e flor de sal</h3><p class="course-desc">Cremoso 70%, azeite de olivas verdes, gelato de baunilha de Madagascar.</p></div>
+        <span class="course-pair">Banyuls Grand Cru</span>
+      </article>
+    </div>
+    <div class="menu-note reveal">
+      <p class="menu-price">Versão vegetariana disponível sob consulta.</p>
+      <a href="#reserva" class="btn-ghost">Reservar experiência</a>
+    </div>
+  </div>
+</section>
+
+<!-- CAVE -->
+<section class="cave" id="cave">
+  <div class="cave-liquid" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="reveal">
+      <p class="section-label">A Cave</p>
+      <h2 class="h2">Oitocentos rótulos, <em>dezessete países</em>.</h2>
+    </div>
+    <div class="wine-rail" id="rail">
+      <article class="wine-card reveal">
+        <span class="wine-region">Uruguai · Canelones</span>
+        <h3 class="wine-name">Tannat Viejo Reserva</h3>
+        <p class="wine-year">Safra 2018</p>
+        <p class="wine-notes">Taninos aveludados, amora madura e fumo doce. O rótulo que dá nome à casa.</p>
+        <p class="wine-price">R$ 640 · taça R$ 98</p>
+      </article>
+      <article class="wine-card reveal">
+        <span class="wine-region">França · Borgonha</span>
+        <h3 class="wine-name">Gevrey-Chambertin</h3>
+        <p class="wine-year">Safra 2019</p>
+        <p class="wine-notes">Cereja fresca, subosque e uma acidez que atravessa o pato em duas cocções.</p>
+        <p class="wine-price">R$ 1.480</p>
+      </article>
+      <article class="wine-card reveal">
+        <span class="wine-region">Itália · Piemonte</span>
+        <h3 class="wine-name">Barolo Riserva</h3>
+        <p class="wine-year">Safra 2015</p>
+        <p class="wine-notes">Rosas secas, alcatrão e couro nobre. Decantado 2 horas antes do serviço.</p>
+        <p class="wine-price">R$ 1.920</p>
+      </article>
+      <article class="wine-card reveal">
+        <span class="wine-region">Brasil · Serra Gaúcha</span>
+        <h3 class="wine-name">Nature Blanc de Noir</h3>
+        <p class="wine-year">Safra 2021</p>
+        <p class="wine-notes">Espumante de método tradicional, 36 meses sur lie. Brioche e maçã verde.</p>
+        <p class="wine-price">R$ 380 · taça R$ 62</p>
+      </article>
+      <article class="wine-card reveal">
+        <span class="wine-region">Portugal · Douro</span>
+        <h3 class="wine-name">Porto Tawny 20 Anos</h3>
+        <p class="wine-year">Non-vintage</p>
+        <p class="wine-notes">Nozes, caramelo salgado e laranja cristalizada. O fim de noite perfeito.</p>
+        <p class="wine-price">taça R$ 84</p>
+      </article>
+    </div>
+    <p class="rail-hint reveal">Arraste para explorar
+      <svg width="26" height="10" viewBox="0 0 26 10" fill="none" aria-hidden="true"><path d="M0 5h24M20 1l4 4-4 4" stroke="#c9a253" stroke-width="1.2"/></svg>
+    </p>
+  </div>
+</section>
+
+<!-- RESERVA -->
+<section class="reserva" id="reserva">
+  <div class="wrap reserva-grid">
+    <div class="reserva-info reveal">
+      <p class="section-label">Reservas</p>
+      <h2 class="h2">Sua mesa <em>espera</em>.</h2>
+      <p>Atendemos no máximo 42 convidados por noite. Recomendamos reserva com ao menos uma semana de antecedência para sextas e sábados.</p>
+      <div class="info-lines">
+        <div class="info-line">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c9a253" stroke-width="1.4" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+          <div><b>Endereço</b><span>Alameda Franca, 1200 — Jardins, São Paulo · SP</span></div>
+        </div>
+        <div class="info-line">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c9a253" stroke-width="1.4" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+          <div><b>Horários</b><span>Ter a Sáb · 19h — 00h &nbsp;|&nbsp; Dom · almoço 12h — 16h</span></div>
+        </div>
+        <div class="info-line">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c9a253" stroke-width="1.4" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h2l2 5-2.5 1.5a12 12 0 0 0 5 5L14 12l5 2v2a2 2 0 0 1-2 2A15 15 0 0 1 4 5z"/></svg>
+          <div><b>Concierge</b><span>+55 11 3061-0000 · reservas@tannat.com.br</span></div>
+        </div>
+      </div>
+    </div>
+    <form class="form reveal" id="form" novalidate>
+      <div class="form-row">
+        <div class="field"><label for="f-nome">Nome</label><input id="f-nome" name="nome" type="text" autocomplete="name" required></div>
+        <div class="field"><label for="f-tel">Telefone</label><input id="f-tel" name="telefone" type="tel" autocomplete="tel" required></div>
+      </div>
+      <div class="form-row">
+        <div class="field"><label for="f-data">Data</label><input id="f-data" name="data" type="date" required></div>
+        <div class="field"><label for="f-hora">Horário</label>
+          <select id="f-hora" name="horario" required>
+            <option value="19:00">19h00</option><option value="19:30">19h30</option>
+            <option value="20:00">20h00</option><option value="20:30">20h30</option>
+            <option value="21:00">21h00</option><option value="21:30">21h30</option>
+          </select>
+        </div>
+      </div>
+      <div class="field"><label for="f-conv">Convidados</label>
+        <select id="f-conv" name="convidados">
+          <option>2 pessoas</option><option>3 pessoas</option><option>4 pessoas</option>
+          <option>5 pessoas</option><option>6 pessoas</option><option>Grupo privado (7+)</option>
+        </select>
+      </div>
+      <button type="submit" class="btn-gold">Confirmar reserva</button>
+      <p class="form-ok" id="formOk">✦ &nbsp;Recebido. Nosso concierge confirma em até 2 horas.</p>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap foot-grid">
+    <div>
+      <p class="foot-logo">TAN<span>NAT</span></p>
+      <p class="foot-meta">Alta gastronomia &amp; cave de vinhos<br>Jardins · São Paulo</p>
+    </div>
+    <p class="foot-meta">
+      <a href="tel:+551130610000">+55 11 3061-0000</a><br>
+      <a href="mailto:reservas@tannat.com.br">reservas@tannat.com.br</a><br>
+      © 2026 TANNAT · Todos os direitos reservados
+    </p>
+  </div>
+</footer>
+
+<!-- FIXED CTA -->
+<a href="#reserva" class="cta-fixed" id="ctaFixed"><span class="pulse" aria-hidden="true"></span>Reservar mesa</a>
+
+<script>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---- Preloader ---- */
+  var pre = document.getElementById("preloader");
+  window.addEventListener("load", function(){ setTimeout(function(){ pre.classList.add("done"); }, reduced ? 100 : 2200); });
+  setTimeout(function(){ pre.classList.add("done"); }, 4500); // failsafe
+
+  /* ---- Custom cursor ---- */
+  var cur = document.querySelector(".cursor"), ring = document.querySelector(".cursor-ring");
+  var mx = 0, my = 0, rx = 0, ry = 0;
+  document.addEventListener("mousemove", function(e){
+    mx = e.clientX; my = e.clientY;
+    cur.style.left = mx + "px"; cur.style.top = my + "px";
+  });
+  (function follow(){
+    rx += (mx - rx) * 0.14; ry += (my - ry) * 0.14;
+    ring.style.left = rx + "px"; ring.style.top = ry + "px";
+    requestAnimationFrame(follow);
+  })();
+  document.querySelectorAll("a,button,select,input,.wine-card,.course").forEach(function(el){
+    el.addEventListener("mouseenter", function(){ cur.classList.add("hovering"); ring.classList.add("hovering"); });
+    el.addEventListener("mouseleave", function(){ cur.classList.remove("hovering"); ring.classList.remove("hovering"); });
+  });
+
+  /* ---- Nav on scroll + fixed CTA ---- */
+  var nav = document.getElementById("nav"), cta = document.getElementById("ctaFixed");
+  window.addEventListener("scroll", function(){
+    var y = window.scrollY;
+    nav.classList.toggle("scrolled", y > 60);
+    cta.classList.toggle("show", y > window.innerHeight * 0.9);
+  }, { passive: true });
+
+  /* ---- Hero slideshow: cinematic wipe transitions ---- */
+  var slides = document.querySelectorAll(".slide");
+  var dotsBox = document.getElementById("dots");
+  var current = 0, timer;
+  slides.forEach(function(_, i){
+    var b = document.createElement("button");
+    b.setAttribute("aria-label", "Slide " + (i + 1));
+    if (i === 0) b.classList.add("on");
+    b.addEventListener("click", function(){ go(i); restart(); });
+    dotsBox.appendChild(b);
+  });
+  var dots = dotsBox.querySelectorAll("button");
+  function go(n){
+    if (n === current) return;
+    slides[current].classList.remove("active");
+    slides[current].classList.add("leaving");
+    dots[current].classList.remove("on");
+    var prev = current;
+    current = n;
+    void slides[current].offsetWidth; /* reset clip-path before wipe */
+    slides[current].classList.add("active");
+    dots[current].classList.add("on");
+    setTimeout(function(){ slides[prev].classList.remove("leaving"); }, 1700);
+  }
+  function restart(){ clearInterval(timer); if(!reduced) timer = setInterval(function(){ go((current + 1) % slides.length); }, 7000); }
+  restart();
+
+  /* ---- Particles: wine bubbles / gold dust ---- */
+  var cv = document.getElementById("particles");
+  if (cv && !reduced) {
+    var ctx = cv.getContext("2d"), ps = [];
+    function size(){ cv.width = cv.offsetWidth; cv.height = cv.offsetHeight; }
+    size(); window.addEventListener("resize", size);
+    for (var i = 0; i < 55; i++) {
+      ps.push({
+        x: Math.random(), y: Math.random(),
+        r: Math.random() * 2.2 + 0.5,
+        s: Math.random() * 0.0009 + 0.0003,
+        drift: (Math.random() - 0.5) * 0.0004,
+        a: Math.random() * 0.5 + 0.12,
+        gold: Math.random() > 0.45
+      });
+    }
+    (function draw(){
+      ctx.clearRect(0, 0, cv.width, cv.height);
+      ps.forEach(function(p){
+        p.y -= p.s; p.x += p.drift;
+        if (p.y < -0.05) { p.y = 1.05; p.x = Math.random(); }
+        ctx.beginPath();
+        ctx.arc(p.x * cv.width, p.y * cv.height, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = p.gold ? "rgba(232,201,121," + p.a + ")" : "rgba(148,38,68," + (p.a * 0.9) + ")";
+        ctx.fill();
+      });
+      requestAnimationFrame(draw);
+    })();
+  }
+
+  /* ---- Scroll reveals ---- */
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.18, rootMargin: "0px 0px -40px 0px" });
+  document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
+
+  /* ---- Stagger nos pratos do menu ---- */
+  document.querySelectorAll(".course").forEach(function(el, i){
+    el.style.transitionDelay = (i % 6) * 70 + "ms";
+  });
+
+  /* ---- Video fallback: hide video element if source fails ---- */
+  var vid = document.querySelector(".interlude video");
+  if (vid) {
+    vid.addEventListener("error", function(){ vid.remove(); }, true);
+    var pl = vid.play(); if (pl && pl.catch) pl.catch(function(){});
+  }
+
+  /* ---- Form ---- */
+  var form = document.getElementById("form");
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    if (!form.checkValidity()) { form.reportValidity(); return; }
+    form.querySelectorAll(".form-row,.field,button").forEach(function(el){ el.style.display = "none"; });
+    document.getElementById("formOk").style.display = "block";
+  });
+})();
+</script>
+</body>
+</html>
